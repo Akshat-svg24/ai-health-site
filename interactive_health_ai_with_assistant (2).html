@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive AI Health Assistant</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+    header, footer {
+      background-color: #0077cc;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    section {
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+      background-color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      border-radius: 10px;
+    }
+    h2 {
+      color: #0077cc;
+    }
+    .response-box {
+      background-color: #eef6ff;
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🧠 Smart Health AI Guide</h1>
+  <p>Learn how Artificial Intelligence helps predict diseases like heart attacks</p>
+</header>
+
+<section>
+  <h2>💡 Ask About AI</h2>
+  <input type="text" id="question" placeholder="Ask something like 'How does AI predict heart attack?'" style="width: 100%; padding: 10px;">
+  <button onclick="answerQuestion()" style="margin-top: 10px; padding: 10px 20px;">Ask AI</button>
+  <div id="ai-answer" class="response-box"></div>
+
+  <script>
+    function answerQuestion() {
+      const q = document.getElementById('question').value.toLowerCase();
+      const answerBox = document.getElementById('ai-answer');
+      let answer = "🤔 I'm not sure, please ask another question.";
+
+      if (q.includes('heart') || q.includes('attack')) {
+        answer = "AI uses patient data like age, BP, and cholesterol to predict heart attack risk using trained models.";
+      } else if (q.includes('ai')) {
+        answer = "AI is artificial intelligence – systems that can learn from data and make predictions or decisions.";
+      } else if (q.includes('healthcare')) {
+        answer = "In healthcare, AI helps in disease detection, drug discovery, medical imaging, and patient monitoring.";
+      } else if (q.includes('prevent')) {
+        answer = "To reduce heart attack risk: eat healthy, exercise, avoid smoking, and manage stress.";
+      }
+
+      answerBox.innerHTML = answer;
+    }
+  </script>
+</section>
+
+<section>
+  <h2>📍 Emergency Contacts by City</h2>
+  <select onchange="showContacts()" id="city" style="padding: 10px;">
+    <option value="">Select a city</option>
+    <option value="Delhi">Delhi</option>
+    <option value="Mumbai">Mumbai</option>
+    <option value="Bangalore">Bangalore</option>
+    <option value="Kolkata">Kolkata</option>
+    <option value="Chennai">Chennai</option>
+    <option value="Lucknow">Lucknow</option>
+  </select>
+  <ul id="contacts" class="response-box"></ul>
+
+  <script>
+    const contactsData = {
+      Delhi: ["Fortis Escorts – 011-4713 5000", "AIIMS – 011-2658 8500"],
+      Mumbai: ["Lilavati – 022-2656 8000", "Asian Heart – 022-6698 1100"],
+      Bangalore: ["Narayana – 080-7122 2222", "Manipal – 080-2502 4444"],
+      Kolkata: ["AMRI – 033-6620 0000", "Fortis – 033-6628 4444"],
+      Chennai: ["Apollo – 044-2829 3333", "MIOT – 044-4200 2288"],
+      Lucknow: ["SGPGIMS – 0522-2668000", "Lari Cardiology – 0522-225 8880"]
+    };
+
+    function showContacts() {
+      const city = document.getElementById('city').value;
+      const contactList = document.getElementById('contacts');
+      contactList.innerHTML = '';
+
+      if (contactsData[city]) {
+        contactsData[city].forEach(contact => {
+          const li = document.createElement('li');
+          li.textContent = contact;
+          contactList.appendChild(li);
+        });
+      }
+    }
+  </script>
+</section>
+
+<section>
+  <h2>🧬 What is AI in Healthcare?</h2>
+  <p>Artificial Intelligence (AI) refers to machines simulating human intelligence. In healthcare, it helps analyze large amounts of data quickly and make predictions or decisions that support doctors in diagnosing and treating patients.</p>
+
+  <h2>🫀 How AI Helps in Predicting Heart Attacks</h2>
+  <p>AI can analyze patient data such as age, cholesterol levels, blood pressure, and symptoms to assess the likelihood of a heart attack. This prediction helps with early warnings and can save lives by prompting timely medical care.</p>
+
+  <h2>🚀 Try Our AI Tool</h2>
+  <p><a href="#" target="_blank" id="tool-link">🔗 [AI Prediction Website – Coming Soon]</a></p>
+</section>
+
+<footer>
+  <p>© 2025 Smart Health AI | Built with ❤️ for awareness and care</p>
+</footer>
+
+<!-- Floating Chat Assistant -->
+<div id="chatbot" style="position: fixed; bottom: 20px; right: 20px; width: 250px; background: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); padding: 10px; font-size: 14px;">
+  <div style="font-weight: bold; margin-bottom: 5px;">🧑‍⚕️ Ask Me Anything</div>
+  <input type="text" id="assistant-input" placeholder="Type your question..." style="width: 100%; padding: 5px;">
+  <div id="assistant-response" style="margin-top: 10px; min-height: 30px; color: #333;"></div>
+</div>
+
+<script>
+  document.getElementById('assistant-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      const query = this.value.toLowerCase();
+      let res = "I'm still learning. Please try something else.";
+
+      if (query.includes("symptom") || query.includes("sign")) {
+        res = "Common symptoms include chest pain, fatigue, shortness of breath.";
+      } else if (query.includes("prevent")) {
+        res = "To reduce risk: exercise, eat healthy, avoid smoking, manage stress.";
+      } else if (query.includes("ai")) {
+        res = "AI helps doctors detect patterns in patient data to predict health risks early.";
+      }
+
+      document.getElementById('assistant-response').textContent = res;
+      this.value = "";
+    }
+  });
+</script>
+
+</body>
+</html>
